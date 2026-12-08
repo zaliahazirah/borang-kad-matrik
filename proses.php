@@ -52,7 +52,7 @@ $data = [
 
 $errors = [];
 
-// Nama Penuh
+// Nama Penuh Seperti Dalam IC //
 if ($data['nama_penuh'] === '') {
 
     $errors['nama_penuh'] = 'Nama penuh wajib diisi';

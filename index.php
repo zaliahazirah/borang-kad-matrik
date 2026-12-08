@@ -396,12 +396,12 @@ function cls($errors, $k) {
 
                     <div>
                         <b>Session:</b>
-                        Data hilang selepas browser ditutup
+                        Data hilang selepas browser telah ditutup
                     </div>
 
                     <div>
                         <b>Cookies:</b>
-                        Data hilang selepas tempoh ditetapkan
+                        Data hilang selepas tamat tempoh ditetapkan
                     </div>
 
                     <div>
