@@ -4,7 +4,9 @@
 // ---------- SESSION ----------
 session_set_cookie_params([
     'lifetime' => 0,
-    'path' => '/'
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
 ]);
 
 session_start();
@@ -16,6 +18,10 @@ define('TEMPOH_COOKIES', 30);
 if (isset($_GET['clear']) && $_GET['clear'] === 'session') {
 
     unset($_SESSION['data']);
+
+    session_write_close();
+
+    header("Location: index.php");
 
     exit;
 }
@@ -52,7 +58,7 @@ $data = [
 
 $errors = [];
 
-// Nama Penuh Seperti Dalam IC //
+// Nama Penuh
 if ($data['nama_penuh'] === '') {
 
     $errors['nama_penuh'] = 'Nama penuh wajib diisi';
@@ -128,6 +134,8 @@ if ($errors) {
 
     $_SESSION['old'] = $data;
 
+    session_write_close();
+
     header("Location: index.php");
 
     exit;
@@ -146,9 +154,12 @@ setcookie(
 
     json_encode($data),
 
-    time() + TEMPOH_COOKIES,
-
-    '/'
+    [
+        'expires' => time() + TEMPOH_COOKIES,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]
 
 );
 
@@ -268,6 +279,8 @@ try {
 
     $_SESSION['old'] = $data;
 
+    session_write_close();
+
     header("Location: index.php");
 
     exit;
@@ -277,6 +290,10 @@ try {
 // ---------- MESEJ BERJAYA ----------
 
 $_SESSION['flash'] = 'Permohonan kad matrik berjaya dihantar!';
+
+// ---------- SIMPAN SESSION SEBELUM REDIRECT ----------
+
+session_write_close();
 
 header("Location: index.php");
 
