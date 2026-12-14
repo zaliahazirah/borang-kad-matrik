@@ -10,8 +10,8 @@ session_set_cookie_params([
 
 session_start();
 
-// Tempoh Cookies: 30 saat
-define('TEMPOH_COOKIES', 30);
+// Tempoh Cookies: 3 minit (180 saat)
+define('TEMPOH_COOKIES', 180);
 
 // Pastikan request POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
